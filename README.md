@@ -13,13 +13,15 @@ Source for [mroy.me](https://mroy.me), a personal site and writing archive built
 
 ## Local development
 
-Requires Node.js `>=22.12.0` and pnpm.
+Requires Node.js `>=22.23.4` and pnpm.
 
 | Command               | Description                                              |
 | --------------------- | -------------------------------------------------------- |
 | `pnpm install`        | Install dependencies.                                    |
 | `pnpm dev`            | Start the development server at `http://localhost:4321`. |
-| `pnpm build`          | Create a production build in `dist/`.                    |
+| `pnpm build`          | Create a production build in `.cloudflare/output/v1/`.   |
+| `pnpm typecheck`      | Type-check Astro components and project code.            |
+| `pnpm run deploy`     | Build and deploy to Cloudflare Workers.                  |
 | `pnpm preview`        | Serve the production build locally.                      |
 | `pnpm generate-types` | Regenerate Cloudflare Worker types.                      |
 
@@ -49,12 +51,12 @@ src/
   pages/              Site routes, RSS, robots.txt, and 404 page
   styles/             Global styles
 astro.config.ts       Astro, Markdown, font, and adapter configuration
-wrangler.jsonc        Cloudflare Workers configuration
+cloudflare.config.ts  Cloudflare Workers configuration
 ```
 
 ## Deployment
 
-The site is configured for Cloudflare Workers with `@astrojs/cloudflare`. `wrangler.jsonc` serves the generated assets and enables the custom 404 page. Deploy through the linked Cloudflare Workers project after a successful `pnpm build`.
+The site is configured for Cloudflare Workers with `@astrojs/cloudflare`. `cloudflare.config.ts` configures the Worker, static assets, and custom 404 page. Deploy with `pnpm run deploy`, which uses the `cf` CLI. In the linked Cloudflare Workers project, use `pnpm build` as the build command and `pnpm run deploy` as the deploy command.
 
 ## License
 

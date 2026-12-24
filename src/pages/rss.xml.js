@@ -4,6 +4,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts'
 
 /** @param {import("astro").APIContext} context */
 export async function GET(context) {
+  if (!context.site) {
+    throw new Error('Set the site URL in astro.config.ts to generate RSS.')
+  }
+
   const posts = (await getCollection('blog')).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
   )
