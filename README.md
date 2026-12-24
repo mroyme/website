@@ -56,7 +56,17 @@ cloudflare.config.ts  Cloudflare Workers configuration
 
 ## Deployment
 
-The site is configured for Cloudflare Workers with `@astrojs/cloudflare`. `cloudflare.config.ts` configures the Worker, static assets, and custom 404 page. Deploy with `pnpm run deploy`, which uses the `cf` CLI. In the linked Cloudflare Workers project, use `pnpm build` as the build command and `pnpm run deploy` as the deploy command.
+The Cloudflare adapter writes the site to `.cloudflare/output/v1/`. To build and deploy to production from your machine, run `pnpm run deploy`.
+
+Cloudflare Workers Builds uses the following commands.
+
+| Setting                         | Command                                              |
+| ------------------------------- | ---------------------------------------------------- |
+| Build command                   | `pnpm exec playwright install chromium && pnpm build` |
+| Deploy command (main)           | `pnpm exec cf deploy --prebuilt`                      |
+| Version command (pull requests) | `pnpm exec cf workers versions create --prebuilt`      |
+
+Chromium renders Mermaid diagrams during the build. Both upload commands reuse that build. The version command uploads a Worker version for preview without changing production traffic.
 
 ## License
 
