@@ -6,7 +6,8 @@ dist/
 # dependencies
 node_modules/
 
-# local Wrangler state
+# local Cloudflare state and build output
+.cloudflare/
 .wrangler/
 
 # logs
